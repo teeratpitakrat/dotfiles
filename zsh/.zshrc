@@ -86,6 +86,9 @@ ZSH_TMUX_AUTOQUIT=true
 
 # User configuration
 
+KUBECONFIG=~/.kube/config
+export KUBECONFIG
+
 # export MANPATH="/usr/local/man:$MANPATH"
 
 export EDITOR=nvim
@@ -128,7 +131,7 @@ alias vim='nvim'
 alias y='yay'
 
 HISTFILE=~/.zsh_history
-HISTSIZE=SAVEHIST=1000000
+HISTSIZE=SAVEHIST=10000000
 setopt extended_history	# for time format
 setopt hist_verify		# do not directly execute command with !!
 #setopt nobanghist       # disable history expansion (!)
