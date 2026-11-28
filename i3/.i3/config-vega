@@ -243,7 +243,7 @@ bar {
     status_command i3status-rs ~/.config/i3status-rust/config.toml
     colors {
         separator #666666
-        background #222222
+        background #000000
         statusline #dddddd
         focused_workspace #0088CC #0088CC #ffffff
         active_workspace #333333 #333333 #ffffff
@@ -253,8 +253,8 @@ bar {
 }
 
 # Start scripts and applications
-exec xsetroot -solid "#222222"
-exec conky -x 0 -c ~/.conkyrc &
+#exec xsetroot -solid "#222222"
+exec xsetroot -solid "#000000"
 exec nm-applet &
 exec redshift-gtk &
 exec pasystray &
@@ -262,6 +262,8 @@ exec blueman-applet &
 exec xautolock -detectsleep -time 10 -corners 00-0 -locker "xkb-switch -s us; i3lock -e -f -i ~/pictures/i3lock.png" -notify 30 -notifier "notify-send -u normal -t 20000 -- 'Locking screen in 30 seconds'"
 exec dunst &
 exec fbxkb &
+#exec caffeine &
+exec "sleep 5; conky -x 0 -c ~/.conkyrc &"
 
 # Autoload first detected profile
 exec_always autorandr -c
