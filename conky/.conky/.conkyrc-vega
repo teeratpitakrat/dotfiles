@@ -25,14 +25,14 @@ extra_newline = false,
 own_window = true,
 own_window_class = 'Conky',
 own_window_type = 'override',
-own_window_colour = '#222222',
+own_window_colour = '#000000',
 stippled_borders = 0,
 update_interval = 3,
 uppercase = false,
 use_spacer = 'left',
 show_graph_scale = false,
 show_graph_range = false,
-xinerama_head = 0,
+xinerama_head = 1,
 }
 
 
@@ -86,13 +86,13 @@ Network ------------------------------------------------------------------------
            ${alignr} ▲ ${totalup wlan0}           ▲ ${upspeed wlan0} ${upspeedgraph wlan0 30,1200 #DDDDDD #DDDDDD}
          ${voffset -45}ESSID: ${wireless_essid wlan0}
          Signal: ${wireless_link_bar 5,100 wlan0}${wireless_link_qual_perc wlan0}%
-         Bitrate: ${wireless_bitrate wlan0}${endif}
+         Bitrate: ${wireless_bitrate wlan0}, Freq: ${wireless_freq wlan0}, Ch: ${wireless_channel wlan0}${endif}
   ${if_up wlan1}wlan1: IP: ${addrs wlan1}   ${alignr}Total ▼ ${totaldown wlan1}     Speed ▼ ${downspeed wlan1} ${downspeedgraph wlan1 30,1200 #DDDDDD #DDDDDD}
          ${voffset -30}GW: ${gw_ip wlan1} 
            ${alignr} ▲ ${totalup wlan1}           ▲ ${upspeed wlan1} ${upspeedgraph wlan1 30,1200 #DDDDDD #DDDDDD}
          ${voffset -45}ESSID: ${wireless_essid wlan1}
          Signal: ${wireless_link_bar 5,100 wlan1}${wireless_link_qual_perc wlan1}%
-         Bitrate: ${wireless_bitrate wlan1}${else}${voffset -15}${endif}
+         Bitrate: ${wireless_bitrate wlan1}, Freq: ${wireless_freq wlan1}, Ch: ${wireless_channel wlan1}${endif}
 FS -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- FS
               Size      Used                                                                   Free ${goto 960}            Size      Used                                                                   Free
   /        ${fs_size /}   ${fs_used /} ${fs_bar 10,500 /} ${fs_free /} ${goto 960}/boot    ${fs_size /boot}   ${fs_used /boot} ${fs_bar 10,500 /boot} ${fs_free /boot}
